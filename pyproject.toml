@@ -1,0 +1,25 @@
+[project]
+name = "basaltdb"
+version = "0.1.0"
+description = "A relational database engine in pure Python: B+tree storage and a small SQL engine, checked against SQLite"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+dependencies = []   # standard library only
+
+[dependency-groups]
+dev = ["pytest>=8.0"]
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["basaltdb*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+markers = [
+    "differential: randomized comparison against SQLite",
+]
